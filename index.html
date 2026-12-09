@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arjun SE Embedded Systems &amp; Software Engineer</title>
+  <meta name="description" content="Portfolio of Arjun SE, Embedded Systems and Software Engineer specializing in Embedded C, C++, STM32, ARM Cortex M4, Linux, 5G NR, OpenAirInterface, DSP, USRP B210, PyTorch, and TinyML." />
+
+  <!-- Google Fonts Playfair Display Bold and Barlow Regular Medium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!--
+    PRIVATE VISITOR ANALYTICS FOR CLOUDFLARE PAGES
+    After deploying to Cloudflare Pages, open Cloudflare Dashboard, Web Analytics,
+    copy your site token, and uncomment the script tag below.
+  -->
+  <!-- <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_CLOUDFLARE_BEACON_TOKEN"}'></script> -->
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-band: #F7F9FB;
+      --text-black: #000000;
+      --text-secondary: #555555;
+      --accent: #0095D9;
+      --accent-hover: #007AB3;
+      --border-light: #E5E7EB;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Barlow', system-ui, sans-serif;
+      --max-w: 1180px;
+      --max-w-wide: 1400px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-white);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-white);
+      color: var(--text-secondary);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 36px;
+    }
+
+    .container-wide {
+      width: 100%;
+      max-width: var(--max-w-wide);
+      margin: 0 auto;
+      padding: 0 36px;
+    }
+
+    /* =====================================================================
+       1. TOP NAVIGATION BAR
+       ===================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background-color: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background-color 240ms ease, border-color 240ms ease, backdrop-filter 240ms ease;
+    }
+
+    .site-header.scrolled {
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom-color: var(--border-light);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    .brand-monogram {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.85rem;
+      letter-spacing: -0.04em;
+      color: var(--text-black);
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 8px 0;
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 80px;
+      left: 0;
+      right: 0;
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+      padding: 20px 28px 28px;
+      z-index: 39;
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mobile-menu a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-black);
+      display: block;
+      padding: 6px 0;
+    }
+
+    /* =====================================================================
+       2. HERO SECTION (DUKE OF WATERLOO EDITORIAL STYLE)
+       ===================================================================== */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 88px;
+      background-color: var(--bg-white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Sweeping soft blue gray organic curve extending behind the top navbar */
+    .hero-sweep {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 28px;
+      width: 47%;
+      background: linear-gradient(155deg, #DCE7F3 0%, #EAF1F9 52%, #F3F7FC 100%);
+      border-bottom-left-radius: 58% 58%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 46% 54%;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #6B7C93;
+      margin-bottom: 14px;
+    }
+
+    .hero-rule {
+      width: 38px;
+      height: 1.5px;
+      background-color: #6B7C93;
+      margin-bottom: 32px;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(3.3rem, 6vw, 5.2rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--text-black);
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+      line-height: 1.35;
+      color: #6B7C93;
+      margin-bottom: 38px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .hero-link-primary {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bg-white);
+      background-color: var(--accent);
+      padding: 13px 26px;
+      border-radius: 6px;
+      transition: background-color 180ms ease, transform 180ms ease;
+    }
+
+    .hero-link-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .hero-link-secondary {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-black);
+      padding: 8px 0;
+      border-bottom: 2px solid var(--text-black);
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+
+    .hero-link-secondary:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .portrait-frame {
+      position: relative;
+      z-index: 2;
+      width: 500px;
+      height: 500px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: var(--bg-band);
+      box-shadow: 0 28px 68px rgba(15, 23, 42, 0.12);
+      transform: translateX(-28px);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    /* =====================================================================
+       3. ABOUT ME SECTION
+       ===================================================================== */
+    .about-section {
+      padding: 112px 0;
+      background-color: var(--bg-band);
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .about-headline {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.2rem, 4.2vw, 3.65rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      max-width: 880px;
+      color: var(--text-black);
+      margin-bottom: 58px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 36% 64%;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .about-statement {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 2.3vw, 2rem);
+      line-height: 1.3;
+      color: var(--accent);
+    }
+
+    .about-copy {
+      max-width: 620px;
+    }
+
+    .about-p1 {
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      font-weight: 400;
+      line-height: 1.78;
+      color: var(--text-black);
+      margin-bottom: 22px;
+    }
+
+    .about-p2 {
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      font-weight: 400;
+      line-height: 1.78;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+    }
+
+    .read-more-btn {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 6px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: border-color 180ms ease, color 180ms ease;
+    }
+
+    .read-more-btn:hover {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+
+    /* =====================================================================
+       4. SKILLS AND MY EXPERIENCE SECTION
+       ===================================================================== */
+    .skills-exp-section {
+      padding: 112px 0;
+      background-color: var(--bg-white);
+    }
+
+    .skills-exp-grid {
+      display: grid;
+      grid-template-columns: 44% 56%;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .col-heading {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.1rem, 3.2vw, 2.8rem);
+      line-height: 1.15;
+      color: var(--text-black);
+      margin-bottom: 44px;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .skill-item-label {
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .skill-track {
+      width: 100%;
+      height: 26px;
+      background-color: var(--bg-band);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+
+    .skill-fill {
+      height: 100%;
+      background-color: var(--accent);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      color: var(--bg-white);
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .skill-keywords {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-right: 10px;
+    }
+
+    .skill-pct {
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .exp-row {
+      display: grid;
+      grid-template-columns: 160px 28px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .exp-left {
+      text-align: right;
+      padding-top: 2px;
+    }
+
+    .exp-date {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-black);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 10px;
+    }
+
+    .exp-company {
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #111111;
+      line-height: 1.45;
+    }
+
+    .exp-marker {
+      display: flex;
+      justify-content: center;
+      padding-top: 22px;
+    }
+
+    .exp-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--text-black);
+      color: var(--bg-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .exp-right {
+      padding-top: 2px;
+    }
+
+    .exp-role {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .exp-desc {
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 400;
+      line-height: 1.72;
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       5. PROJECTS SECTION (LARGE 2 COLUMN STACKED GRID + OPTIONAL SLIDESHOW)
+       ===================================================================== */
+    .projects-section {
+      padding: 112px 0;
+      background-color: var(--bg-band);
+    }
+
+    .projects-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      gap: 20px;
+    }
+
+    .projects-subtitle {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-top: 10px;
+      max-width: 620px;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .view-toggle-btn {
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      transition: all 180ms ease;
+    }
+
+    .view-toggle-btn.active {
+      background-color: var(--text-black);
+      color: var(--bg-white);
+    }
+
+    /* Default: Spacious 2 column stacked vertical grid for crystal clear diagrams */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 34px;
+    }
+
+    .projects-grid.hidden {
+      display: none;
+    }
+
+    .carousel-wrapper.hidden {
+      display: none;
+    }
+
+    .carousel-shell {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .carousel-viewport {
+      overflow: hidden;
+      width: 100%;
+      padding: 8px 4px 16px;
+      position: relative;
+    }
+
+    .carousel-viewport::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 68px;
+      height: 100%;
+      background: linear-gradient(to right, rgba(247, 249, 251, 0), rgba(247, 249, 251, 0.92));
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 28px;
+      transition: transform 560ms cubic-bezier(0.25, 0.8, 0.25, 1);
+      will-change: transform;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 38%;
+      transform: translateY(-50%);
+      z-index: 12;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: #000000;
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .carousel-arrow svg {
+      stroke: #FFFFFF;
+    }
+
+    .carousel-arrow:hover {
+      transform: translateY(-50%) scale(1.08);
+      background-color: #1A1A1A;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30);
+    }
+
+    .carousel-arrow.prev {
+      left: -20px;
+    }
+
+    .carousel-arrow.next {
+      right: -20px;
+    }
+
+    /* Larger 1.75 card peek when user switches to Slideshow mode */
+    .project-slide {
+      flex: 0 0 calc((100% - 28px) / 1.75);
+      min-width: calc((100% - 28px) / 1.75);
+      display: flex;
+    }
+
+    .project-card {
+      width: 100%;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 18px 18px 26px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.07);
+      transform: translateY(-3px);
+    }
+
+    .project-img-box {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-white);
+      overflow: hidden;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .project-img-box img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 300ms ease;
+    }
+
+    .project-card:hover .project-img-box img {
+      transform: scale(1.02);
+    }
+
+    .project-body {
+      padding: 0 6px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.42rem;
+      line-height: 1.28;
+      color: var(--text-black);
+      margin-bottom: 10px;
+    }
+
+    .project-keywords {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      line-height: 1.56;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .project-read-more {
+      align-self: flex-start;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 4px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+
+    .project-read-more:hover {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #CBD5E1;
+      transition: background-color 200ms ease, transform 200ms ease;
+    }
+
+    .carousel-dot.active {
+      background-color: var(--accent);
+      transform: scale(1.24);
+    }
+
+    /* =====================================================================
+       6. 100 DAYS OF EMBEDDED SYSTEMS SEARCHABLE LIBRARY
+       ===================================================================== */
+    .resources-section {
+      padding: 112px 0;
+      background-color: var(--bg-white);
+    }
+
+    .resources-subtitle {
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      margin-top: -28px;
+      margin-bottom: 28px;
+      max-width: 660px;
+    }
+
+    .resources-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      background-color: var(--bg-band);
+      border: 1px solid var(--border-light);
+      padding: 9px 18px;
+      border-radius: 999px;
+      transition: all 180ms ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg-white);
+    }
+
+    .search-input {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--text-black);
+      background-color: var(--bg-band);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 10px 18px;
+      width: 280px;
+      max-width: 100%;
+      outline: none;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background-color: var(--bg-white);
+    }
+
+    .resources-list {
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      background-color: var(--bg-white);
+      padding: 0 28px;
+    }
+
+    .resource-row {
+      display: grid;
+      grid-template-columns: 95px 1fr auto;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .resource-row:last-child {
+      border-bottom: none;
+    }
+
+    .resource-day {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .resource-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: var(--text-black);
+      margin-bottom: 4px;
+    }
+
+    .resource-tags {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .resource-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .resource-download {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+      transition: color 180ms ease;
+    }
+
+    .resource-download:hover {
+      color: var(--accent-hover);
+    }
+
+    .resources-empty {
+      padding: 36px 0;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    /* =====================================================================
+       7. CONTACT SECTION (DUKE OF WATERLOO BANNER + MESSAGE FORM)
+       ===================================================================== */
+    .contact-banner {
+      position: relative;
+      background-color: var(--bg-white);
+      padding: 88px 0;
+      overflow: hidden;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .contact-sweep {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 50%;
+      background: linear-gradient(155deg, #D5E2F0 0%, #EBF2F9 55%, #F6F9FC 100%);
+      border-bottom-left-radius: 48% 82%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .contact-banner-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 44% 56%;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .contact-heading-rule {
+      width: 40px;
+      height: 1.5px;
+      background-color: #6B7C93;
+      margin-bottom: 24px;
+    }
+
+    .contact-banner-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--text-black);
+    }
+
+    .contact-pill-frame {
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 2.35 / 1;
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.14);
+      margin-left: auto;
+      background-color: #64717F;
+    }
+
+    .contact-pill-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .contact-form-section {
+      background-color: var(--bg-band);
+      padding: 96px 0;
+    }
+
+    .contact-form-grid {
+      display: grid;
+      grid-template-columns: 44% 56%;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .contact-form-heading {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      line-height: 1.18;
+      color: var(--text-black);
+      margin-bottom: 22px;
+    }
+
+    .contact-form-intro {
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      line-height: 1.78;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      max-width: 460px;
+    }
+
+    .contact-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 36px;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-black);
+      margin-bottom: 8px;
+    }
+
+    .form-required {
+      color: #D93025;
+      margin-left: 2px;
+    }
+
+    .form-name-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-sublabel {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      color: var(--text-black);
+      background-color: var(--bg-band);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--accent);
+      background-color: var(--bg-white);
+    }
+
+    .form-textarea {
+      min-height: 132px;
+      resize: vertical;
+    }
+
+    .form-submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .form-status {
+      font-size: 0.92rem;
+      color: #0F766E;
+      font-weight: 500;
+      margin-top: 14px;
+      display: none;
+    }
+
+    .form-status.show {
+      display: block;
+    }
+
+    /* =====================================================================
+       8. EDITORIAL FOOTER
+       ===================================================================== */
+    .site-footer {
+      background-color: var(--bg-white);
+      padding-top: 96px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 48px;
+      padding-bottom: 72px;
+    }
+
+    .footer-location {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 2vw, 1.55rem);
+      color: var(--text-black);
+      margin-bottom: 24px;
+    }
+
+    .footer-cta {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+      line-height: 1.06;
+      color: var(--text-black);
+      display: inline-block;
+      border-bottom: 4px solid var(--text-black);
+      padding-bottom: 4px;
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+
+    .footer-cta:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .footer-columns {
+      display: flex;
+      gap: 72px;
+      padding-top: 6px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--text-black);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-col a {
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      transition: color 180ms ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      background-color: var(--bg-white);
+      border-top: 1px solid var(--border-light);
+      padding: 26px 0;
+      text-align: center;
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       MODALS AND TOAST
+       ===================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(0, 0, 0, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: var(--bg-white);
+      width: 100%;
+      max-width: 940px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 40px;
+      border-radius: 14px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+    }
+
+    .modal-close:hover {
+      color: var(--text-black);
+      border-color: var(--text-black);
+    }
+
+    .modal-eyebrow {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      color: var(--text-black);
+      margin-bottom: 18px;
+      padding-right: 84px;
+    }
+
+    .modal-text {
+      font-size: 1rem;
+      line-height: 1.78;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .modal-text strong {
+      color: var(--text-black);
+      font-weight: 600;
+    }
+
+    .bio-highlight {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .modal-main-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      max-height: 460px;
+      object-fit: cover;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .modal-gallery-heading {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text-black);
+      margin-bottom: 12px;
+    }
+
+    .modal-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .modal-gallery-item {
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: var(--bg-band);
+    }
+
+    .modal-gallery-item img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-gallery-caption {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 10px 12px;
+      background-color: var(--bg-white);
+      border-top: 1px solid var(--border-light);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .btn-accent {
+      display: inline-block;
+      background-color: var(--accent);
+      color: var(--bg-white);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 13px 24px;
+      border-radius: 6px;
+      transition: background-color 180ms ease;
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background-color: var(--bg-white);
+      color: var(--text-black);
+      border: 1px solid var(--border-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 12px 22px;
+      border-radius: 6px;
+      transition: border-color 180ms ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-black);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 70;
+      background-color: #111111;
+      color: var(--bg-white);
+      font-size: 0.88rem;
+      padding: 12px 20px;
+      border-radius: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 1100px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      .hero-section {
+        min-height: auto;
+        padding: 56px 0 72px;
+      }
+
+      .hero-sweep {
+        width: 80%;
+        height: 60%;
+        top: auto;
+        bottom: -80px;
+        right: -120px;
+      }
+
+      .portrait-frame {
+        width: 340px;
+        height: 340px;
+        transform: none;
+      }
+
+      .about-grid,
+      .skills-exp-grid,
+      .contact-banner-grid,
+      .contact-form-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .contact-sweep {
+        width: 100%;
+        height: 54%;
+        top: auto;
+        bottom: 0;
+        border-bottom-left-radius: 0;
+        border-top-left-radius: 50% 24%;
+      }
+
+      .contact-pill-frame {
+        margin-left: 0;
+      }
+
+      .project-slide {
+        flex: 0 0 calc((100% - 24px) / 1.45);
+        min-width: calc((100% - 24px) / 1.45);
+      }
+
+      .carousel-arrow.prev {
+        left: -10px;
+      }
+
+      .carousel-arrow.next {
+        right: -10px;
+      }
+
+      .footer-top {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container,
+      .container-wide {
+        padding: 0 22px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .form-name-row {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        padding: 24px 20px;
+      }
+
+      .project-slide {
+        flex: 0 0 86%;
+        min-width: 86%;
+      }
+
+      .carousel-viewport::after {
+        width: 36px;
+      }
+
+      .carousel-arrow {
+        width: 40px;
+        height: 40px;
+        top: 32%;
+      }
+
+      .carousel-arrow.prev {
+        left: 4px;
+      }
+
+      .carousel-arrow.next {
+        right: 4px;
+      }
+
+      .exp-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .exp-left {
+        text-align: left;
+      }
+
+      .exp-marker {
+        display: none;
+      }
+
+      .resource-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .modal-dialog {
+        padding: 24px 20px;
+      }
+
+      .modal-gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-columns {
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-monogram" aria-label="Arjun SE Home">AS</a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="active">HOME</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#projects">PROJECTS</a></li>
+          <li><a href="#resources">100 DAYS</a></li>
+          <li><a href="https://drive.google.com/file/d/1u_Z1_N8dyTcyUbFn-YlSvSYaRMqBC0BG/view" target="_blank" rel="noopener noreferrer" onclick="showToast('Opening Resume PDF')">RESUME</a></li>
+          <li><a href="#contact">CONTACT</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.8">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <ul>
+      <li><a href="#home" onclick="closeMobileMenu()">HOME</a></li>
+      <li><a href="#about" onclick="closeMobileMenu()">ABOUT</a></li>
+      <li><a href="#projects" onclick="closeMobileMenu()">PROJECTS</a></li>
+      <li><a href="#resources" onclick="closeMobileMenu()">100 DAYS</a></li>
+      <li><a href="https://drive.google.com/file/d/1u_Z1_N8dyTcyUbFn-YlSvSYaRMqBC0BG/view" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu(); showToast('Opening Resume PDF')">RESUME</a></li>
+      <li><a href="#contact" onclick="closeMobileMenu()">CONTACT</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div class="hero-sweep" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="hero-eyebrow">HELLO, MY NAME IS</p>
+            <div class="hero-rule"></div>
+            <h1 class="hero-name">Arjun SE</h1>
+            <p class="hero-subtitle">Embedded Systems &amp; Software Engineer</p>
+            <div class="hero-actions">
+              <a href="#projects" class="hero-link-primary">Explore Projects</a>
+              <a href="https://drive.google.com/file/d/1u_Z1_N8dyTcyUbFn-YlSvSYaRMqBC0BG/view" target="_blank" rel="noopener noreferrer" onclick="showToast('Opening Resume PDF')" class="hero-link-secondary">Download Resume</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="portrait-frame">
+              <img src="images/portrait.jpg" alt="Portrait of Arjun SE" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT ME SECTION -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <span class="section-eyebrow">About me</span>
+        <h2 class="about-headline">I am an Embedded Systems Engineer who builds firmware, Linux software, and next generation wireless systems.</h2>
+
+        <div class="about-grid">
+          <div>
+            <p class="about-statement">Engineering reliable software close to the silicon.</p>
+          </div>
+          <div class="about-copy">
+            <p class="about-p1">
+              I am pursuing my M.Tech in Digital Communication at RV College of Engineering in Bengaluru, building systems across Embedded C, C++, STM32, ARM Cortex M4, Linux Device Drivers, Verilog, 5G NR, OpenAirInterface, DSP, USRP B210, PyTorch, and TinyML. My work bridges hardware awareness and production software so algorithms run cleanly on real embedded targets.
+            </p>
+            <p class="about-p2">
+              I currently work with the 6G TX RF Software Team at HNNOIX India Pvt Ltd, following prior engineering roles at ADE DRDO and Zepto Pvt Ltd. I also publish daily hardware and firmware engineering guides for my LinkedIn community.
+            </p>
+            <button type="button" class="read-more-btn" onclick="openAboutModal()">READ MORE</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SKILLS AND MY EXPERIENCE SECTION -->
+    <section id="experience" class="skills-exp-section">
+      <div class="container">
+        <div class="skills-exp-grid">
+          <div>
+            <h2 class="col-heading">Skills</h2>
+            <div class="skills-list">
+              <div>
+                <div class="skill-item-label">Embedded C &amp; C++</div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="width: 92%;">
+                    <span class="skill-keywords">Pointers, Bare Metal, STM32, ARM Cortex M4, GDB</span>
+                    <span class="skill-pct">92%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="skill-item-label">5G NR &amp; Wireless PHY</div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="width: 90%;">
+                    <span class="skill-keywords">OpenAirInterface, 3GPP, OFDM, LDPC, O RAN 7.2x</span>
+                    <span class="skill-pct">90%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="skill-item-label">Embedded Linux &amp; Drivers</div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="width: 88%;">
+                    <span class="skill-keywords">Device Drivers, USB CDC, UART, SPI, I2C, CAN</span>
+                    <span class="skill-pct">88%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="skill-item-label">Python &amp; Applied AI</div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="width: 90%;">
+                    <span class="skill-keywords">PyTorch, GNN, TinyML, TensorFlow Lite Micro, DSP</span>
+                    <span class="skill-pct">90%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="skill-item-label">RF &amp; SDR Systems</div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="width: 86%;">
+                    <span class="skill-keywords">USRP B210, GNU Radio, Ansys HFSS, CST Studio, Beamforming</span>
+                    <span class="skill-pct">86%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="skill-item-label">Verilog &amp; Digital Design</div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="width: 84%;">
+                    <span class="skill-keywords">RTL, FSM, Counters, Xilinx Vivado, FPGA</span>
+                    <span class="skill-pct">84%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="skill-item-label">Automation &amp; Leadership</div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="width: 94%;">
+                    <span class="skill-keywords">FastAPI, Gmail API, Supply Chain, Placement Coordination</span>
+                    <span class="skill-pct">94%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="col-heading">My Experience</h2>
+            <div class="exp-list">
+              <div class="exp-row">
+                <div class="exp-left">
+                  <div class="exp-date">Nov 2025 to Present</div>
+                  <div class="exp-company">HNNOIX India Pvt Ltd</div>
+                </div>
+                <div class="exp-marker">
+                  <span class="exp-dot" aria-hidden="true">&gt;</span>
+                </div>
+                <div class="exp-right">
+                  <h3 class="exp-role">EMBEDDED FIRMWARE &amp; 5G 6G RF SOFTWARE INTERN</h3>
+                  <p class="exp-desc">
+                    Part of the 6G TX RF Software Team, traced OpenAirInterface 5G NR TX chain with LDPC, OFDM, and SIMD precoding, debugged nr softmodem via GDB, validated 11.5 Mbps uplink with 0% BLER, and evaluated O RAN 7.2x RU integration.
+                  </p>
+                </div>
+              </div>
+
+              <div class="exp-row">
+                <div class="exp-left">
+                  <div class="exp-date">Jan 2025 to Oct 2025</div>
+                  <div class="exp-company">Zepto Pvt Ltd</div>
+                </div>
+                <div class="exp-marker">
+                  <span class="exp-dot" aria-hidden="true">&gt;</span>
+                </div>
+                <div class="exp-right">
+                  <h3 class="exp-role">REVERSE LOGISTICS &amp; AUTOMATION EXECUTIVE</h3>
+                  <p class="exp-desc">
+                    Built FastFwd Python, FastAPI, and Gmail API automation platform cutting manual workload by 80% at over 100 emails per minute across 350+ brands and 16+ warehouses.
+                  </p>
+                </div>
+              </div>
+
+              <div class="exp-row">
+                <div class="exp-left">
+                  <div class="exp-date">Feb 2024 to Aug 2024</div>
+                  <div class="exp-company">ADE DRDO</div>
+                </div>
+                <div class="exp-marker">
+                  <span class="exp-dot" aria-hidden="true">&gt;</span>
+                </div>
+                <div class="exp-right">
+                  <h3 class="exp-role">RF ENGINEER INTERN</h3>
+                  <p class="exp-desc">
+                    Designed and simulated a 12 element cavity backed slot antenna array for India's Stealth UCAV in Ansys HFSS and CST Microwave Studio achieving 15.5 dB gain and S11 below minus 35 dB.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROJECTS SECTION (LARGE 2 PER ROW STACKED VERTICAL GRID + OPTIONAL SLIDESHOW) -->
+    <section id="projects" class="projects-section">
+      <div class="container-wide">
+        <div class="projects-header">
+          <div>
+            <h2 class="col-heading" style="margin-bottom: 0;">Projects</h2>
+            <p class="projects-subtitle">Click any project diagram or Read More to open full architecture figures and technical reports.</p>
+          </div>
+          <div class="view-toggle" role="tablist" aria-label="Projects layout view">
+            <button type="button" class="view-toggle-btn active" id="view-grid-btn" onclick="setProjectsView('grid')">Stacked Grid</button>
+            <button type="button" class="view-toggle-btn" id="view-carousel-btn" onclick="setProjectsView('carousel')">Auto Slideshow</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+
+        <div class="carousel-wrapper hidden" id="carousel-wrapper">
+          <div class="carousel-shell" id="carousel-shell">
+            <button type="button" class="carousel-arrow prev" id="carousel-prev" aria-label="Scroll projects left">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <div class="carousel-viewport" id="carousel-viewport">
+              <div class="carousel-track" id="carousel-track"></div>
+            </div>
+
+            <button type="button" class="carousel-arrow next" id="carousel-next" aria-label="Scroll projects right">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div class="carousel-dots" id="carousel-dots" aria-label="Project carousel pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 100 DAYS OF EMBEDDED SYSTEMS LIBRARY -->
+    <section id="resources" class="resources-section">
+      <div class="container">
+        <h2 class="col-heading">100 Days of Embedded Systems</h2>
+        <p class="resources-subtitle">
+          Free daily study notes covering Embedded C, Verilog, STM32, and Linux for LinkedIn followers to preview and download.
+        </p>
+
+        <div class="resources-controls">
+          <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter study notes">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="verilog">Verilog</button>
+            <button type="button" class="filter-btn" data-filter="c">Embedded C</button>
+            <button type="button" class="filter-btn" data-filter="stm32">STM32</button>
+            <button type="button" class="filter-btn" data-filter="linux">Linux</button>
+          </div>
+          <input type="search" id="resource-search" class="search-input" placeholder="Search topic or day" aria-label="Search 100 Days notes" />
+        </div>
+
+        <div class="resources-list" id="resources-list"></div>
+      </div>
+    </section>
+    <!-- 7. CONTACT BANNER AND MESSAGE FORM (DUKE OF WATERLOO STYLE) -->
+    <section id="contact" class="contact-banner">
+      <div class="contact-sweep" aria-hidden="true"></div>
+      <div class="container">
+        <div class="contact-banner-grid">
+          <div>
+            <div class="contact-heading-rule"></div>
+            <h2 class="contact-banner-title">Contact</h2>
+          </div>
+          <div class="contact-pill-frame">
+            <img src="images/contact_banner.jpg" alt="Contact Arjun SE by email or phone" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact-form-section" class="contact-form-section">
+      <div class="container">
+        <div class="contact-form-grid">
+          <div>
+            <h3 class="contact-form-heading">Send me a message</h3>
+            <p class="contact-form-intro">
+              Please feel free to reach out to me at any time for any reason!
+            </p>
+            <p class="contact-form-intro">
+              Whether it be to talk about my portfolio, discuss an embedded systems or wireless engineering role, or expand upon a networking opportunity, I promise you that I will get back to you as soon as I can.
+            </p>
+          </div>
+
+          <div class="contact-card">
+            <!-- To enable direct background form delivery on Cloudflare Pages without opening an email app, paste your free Formspree or Web3Forms endpoint URL in data-endpoint below -->
+            <form id="contact-form" data-endpoint="" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="contact-first">Name <span class="form-required">*</span></label>
+                <div class="form-name-row">
+                  <div>
+                    <input type="text" id="contact-first" name="firstName" class="form-input" required autocomplete="given-name" />
+                    <span class="form-sublabel">First</span>
+                  </div>
+                  <div>
+                    <input type="text" id="contact-last" name="lastName" class="form-input" required autocomplete="family-name" />
+                    <span class="form-sublabel">Last</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-email">Email <span class="form-required">*</span></label>
+                <input type="email" id="contact-email" name="email" class="form-input" required autocomplete="email" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-message">Message <span class="form-required">*</span></label>
+                <textarea id="contact-message" name="message" class="form-textarea" required></textarea>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn-accent" id="contact-submit-btn">Submit</button>
+                <button type="button" class="btn-outline" onclick="copyEmail()">Copy Email</button>
+              </div>
+              <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. EDITORIAL FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-location">Based in Bengaluru, working worldwide.</p>
+          <a href="#contact-form-section" class="footer-cta">Get in touch</a>
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h4>Social</h4>
+            <ul>
+              <li><a href="https://www.linkedin.com/in/arjun-veera-s1/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a href="https://github.com/arjunaveerase" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="https://drive.google.com/file/d/1u_Z1_N8dyTcyUbFn-YlSvSYaRMqBC0BG/view" target="_blank" rel="noopener noreferrer" onclick="showToast('Opening Resume PDF')">Resume</a></li>
+              <li><a href="https://ieeexplore.ieee.org/abstract/document/10334078" target="_blank" rel="noopener noreferrer">IEEE Publication</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        Copyright &copy; 2026 Arjun SE | Portfolio &amp; CV
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL OVERLAY -->
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" onclick="closeModal()">CLOSE</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. SEQUENTIAL PROJECTS DATA (STARTS WITH WTISD 2026 AWARD WINNER)
+    // -----------------------------------------------------------------------
+    const projects = [
+      {
+        title: 'RL Adaptive Rate Reduction Controller for 28 GHz 5G FR2',
+        keywords: '5G NR FR2, 28 GHz mmWave, Q Learning, Active BWP, Baseband DSP, Python',
+        cardImg: 'images/p1_card.jpg',
+        gallery: [
+          { src: 'images/p1_cert.jpg', caption: 'WTISD 2026 First Place Certificate' },
+          { src: 'images/p1_arch.png', caption: 'Adaptive Rate Reduction Block Diagram' },
+          { src: 'images/p1_res.png', caption: 'RL Policy Convergence and SNR Results' }
+        ],
+        driveUrl: 'https://drive.google.com/file/d/1NgIYoXa4dGOs2rZoEQ4A9mi5LlIA523Y/view',
+        highlights: 'Secured <strong>First Place out of 16 teams</strong> at WTISD 2026 RVCE. Built a Q Learning Reinforcement Learning controller for a 28 GHz 5G NR FR2 receiver achieving <span class="bio-highlight">87.5% rate reduction</span> from <strong>491.52 MS/s down to 61.44 MS/s</strong> at D equals 8 while enforcing safe anti aliasing constraints.'
+      },
+      {
+        title: '5G Modem Bringup Logger on STM32F407G and Linux C',
+        keywords: 'Embedded C, STM32F407G, ARM Cortex M4, Linux, USB CDC, 3GPP AT Commands, FSM',
+        cardImg: 'images/p2_card.png',
+        gallery: [
+          { src: 'images/p2_fsm.png', caption: 'Deterministic 10 State FSM Transition Diagram' },
+          { src: 'images/p2_res.png', caption: 'Linux C Telemetry Validation Summary' }
+        ],
+        driveUrl: 'https://drive.google.com/file/d/1OwfirIO5VsUEHn_B2CP5IUzj_o4_GxBf/view',
+        highlights: 'Implemented a <strong>10 state deterministic recovery FSM</strong> and 3GPP AT command parser in <strong>20 KB Flash</strong> on STM32F407G paired with a Linux C diagnostic logger over USB CDC. Passed <strong>5 of 5 fault scenarios</strong> with <span class="bio-highlight">2.2s IP bringup</span> and live CSV and JSON telemetry.'
+      },
+      {
+        title: 'Predictive PHY Layer Fiber Optic Link Monitoring on STM32',
+        keywords: 'Bare Metal C, STM32F407G, USB CDC Virtual COM Port, Optical SFP, Linux, Python',
+        cardImg: 'images/p3_card.png',
+        gallery: [
+          { src: 'images/p3_flow.png', caption: 'Non Blocking Periodic Firmware Flowchart' },
+          { src: 'images/p3_stack.png', caption: 'STM32 and Linux USB Telemetry Stack' }
+        ],
+        driveUrl: 'https://drive.google.com/file/d/1kBpkw6XBc7IY4EOA4NkkL5OoYEFIXUpu/view',
+        highlights: 'Engineered a <strong>non blocking periodic scheduler</strong> on STM32F407G emulating SFP optical transceiver telemetry over USB CDC. Optical power slope detection triggers <span class="bio-highlight">predictive degradation alarms within 3 seconds</span> of onset on a zero driver Linux terminal dashboard.'
+      },
+      {
+        title: 'GNN and Deep Learning Multi Target Radar Tracking',
+        keywords: 'PyTorch, Graph Neural Networks, Radar DSP, CA CFAR, DBSCAN, Dempster Shafer, DRDO',
+        cardImg: 'images/p4_card.png',
+        gallery: [
+          { src: 'images/p4_rd.png', caption: 'Real IPIX Sea Clutter Range Doppler Map' },
+          { src: 'images/p4_cfar.png', caption: 'CFAR Detections and DBSCAN Clustering' }
+        ],
+        driveUrl: 'https://drive.google.com/file/d/1jcYoV43fTeFtT3Bs9SpNOIqChmoSFUf6/view',
+        highlights: 'Delivered under a <strong>CABS DRDO funded project</strong> on real McMaster IPIX sea clutter radar data. Built a Bipartite GNN and Adaptive Dempster Shafer evidence fusion pipeline targeting <span class="bio-highlight">AMOTA above 0.99</span>, <strong>OSPA 2.20</strong>, and <strong>over 93% GNN accuracy</strong>.'
+      },
+      {
+        title: 'TinyML Dual Branch CNN Intrusion Detection on ARM Cortex M4',
+        keywords: 'TinyML, TensorFlow Lite Micro, nRF52840, ARM Cortex M4, Embedded C, CAN Bus',
+        cardImg: 'images/p5_card.png',
+        gallery: [
+          { src: 'images/p5_atk.png', caption: 'Unsecured Automotive CAN Bus Threat Model' },
+          { src: 'images/p5_cmp.png', caption: 'Precision, Recall, and F1 Benchmark Results' }
+        ],
+        driveUrl: 'https://docs.google.com/presentation/d/1Vm4PcQAAwLFXgW_VpfOrJdQ5y1oWkOMu/edit',
+        highlights: 'Deployed an automotive CAN bus intrusion detection CNN on <strong>nRF52840 ARM Cortex M4</strong> using TensorFlow Lite Micro and Embedded C. Achieved <span class="bio-highlight">99.99% detection accuracy</span> across DoS, Fuzzy, Gear, and RPM attacks with <strong>11.08 ms latency</strong>, <strong>26.44 KB RAM</strong>, <strong>20.44 KB Flash</strong>, and 0.037 mJ per inference.'
+      },
+      {
+        title: 'Hardware Realization of Digital Beamforming for 5G Band n40',
+        keywords: 'USRP B210 SDR, GNU Radio, UHD API, 5G NR Band n40, Phased Array, Python',
+        cardImg: 'images/p6_card.png',
+        gallery: [
+          { src: 'images/p6_plot.png', caption: 'Electronic Beam Steering Array Factor Plot' },
+          { src: 'images/p6_hw.png', caption: 'NI USRP B210 Dual Channel Hardware Setup' }
+        ],
+        driveUrl: 'https://drive.google.com/file/d/1SXqd85nsoerrgcBElLpI0uqjUUEhF_6u/view',
+        highlights: 'Realized a real time <strong>2.35 GHz dual channel transmitter</strong> on NI USRP B210 SDR with Zadoff Chu waveforms. Demonstrated electronic phase shift steering across <strong>0, 30, and 60 degrees</strong> with Taylor amplitude tapering achieving <span class="bio-highlight">3.01 dBi directivity</span>.'
+      },
+      {
+        title: 'Software Defined 5G NTN Physical Layer for GEO Satellite Links',
+        keywords: '5G NTN, 3GPP TR 38.811, OFDM, QPSK, Doppler Compensation, SDR, Python',
+        cardImg: 'images/p7_card.png',
+        gallery: [
+          { src: 'images/p7_tx.png', caption: 'Transmitted OFDM Frame and TX QPSK Constellation' },
+          { src: 'images/p7_rx.png', caption: 'Equalized RX Constellation and BER vs SNR Curve' }
+        ],
+        driveUrl: 'https://docs.google.com/presentation/d/1-RB0uv4_Or3-KcbidJwQI8jt9Gwy3OQc/edit',
+        highlights: 'Implemented a <strong>128 subcarrier QPSK OFDM transceiver</strong> compliant with <strong>3GPP TR 38.811</strong> in Python and GNU Radio. Features cyclic prefix Doppler CFO estimation at <strong>222.8 Hz</strong>, zero forcing channel equalization, and <span class="bio-highlight">BER below 0.001 at 12 dB SNR</span>.'
+      },
+      {
+        title: 'TinyML Fixed Point Neural Equalizer for PAM4 IM DD Optical Receiver',
+        keywords: 'Q15 Fixed Point DSP, Embedded C, dsPIC33, MPLAB X, PAM4 Optical, TinyML',
+        cardImg: 'images/p8_card.png',
+        gallery: [
+          { src: 'images/p8_mlp.png', caption: 'Compact 7 to H to 4 TinyML MLP Architecture' },
+          { src: 'images/p8_ser.png', caption: 'SER Reduction Comparison vs 7 Tap FFE' }
+        ],
+        driveUrl: 'https://docs.google.com/presentation/d/1i_CHDFrxxxp7Np1mgUbWkRUfmQHlt6R_/edit',
+        highlights: 'Designed a <strong>Q15 fixed point neural equalizer</strong> in Embedded C validated in Microchip MPLAB X simulator. Achieved <span class="bio-highlight">32.27% to 40.11% SER reduction</span> over a 7 tap FFE baseline with <strong>0.9998 float to Q15 agreement</strong> in <strong>640 to 848 bytes</strong> of memory.'
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. 100 DAYS OF EMBEDDED SYSTEMS DATA
+    // -----------------------------------------------------------------------
+    const studyNotes = [
+      { day: 'Day 63', title: 'Registers and Shift Registers in Verilog', summary: 'PISO, SIPO, and universal shift register RTL design with testbench waveforms', tags: ['verilog', 'c'], labels: 'Verilog, Embedded C' },
+      { day: 'Day 62', title: 'Verified Counter Blocks and Clock Dividers', summary: 'Synchronous up down counters, modulo N dividers, and glitch free enable logic', tags: ['verilog', 'stm32'], labels: 'Verilog, STM32' },
+      { day: 'Day 61', title: 'Synchronous vs Asynchronous Counters', summary: 'Propagation delay analysis, ripple carry hazards, and timing closure basics', tags: ['verilog'], labels: 'Verilog' },
+      { day: 'Day 60', title: 'Finite State Machines in C and RTL', summary: 'Moore and Mealy FSM patterns for deterministic STM32 protocol handlers', tags: ['verilog', 'c', 'stm32'], labels: 'Verilog, Embedded C, STM32' },
+      { day: 'Day 59', title: 'Flip Flops, Setup Time, and Hold Time', summary: 'Metastability mitigation, two stage synchronizers, and clock domain crossing', tags: ['verilog'], labels: 'Verilog' },
+      { day: 'Day 58', title: 'Linux Character Device Drivers and USB CDC', summary: 'Kernel module lifecycle, file operations struct, and serial ttyACM0 debugging', tags: ['linux', 'c', 'stm32'], labels: 'Linux, Embedded C, STM32' }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 3. 2.5 CARD CAROUSEL (3S AUTO SWIPE + 5S INACTIVITY RESUME)
+    // -----------------------------------------------------------------------
+    const track = document.getElementById('carousel-track');
+    const dotsContainer = document.getElementById('carousel-dots');
+    const carouselShell = document.getElementById('carousel-shell');
+
+    let currentIndex = 0;
+    let autoScrollInterval = null;
+    let resumeTimeout = null;
+    let isHovering = false;
+    let isModalOpen = false;
+
+    function getStepCount() {
+      if (window.innerWidth <= 720) return projects.length - 1;
+      if (window.innerWidth <= 1100) return projects.length - 1;
+      return projects.length - 2;
+    }
+
+    function renderCarousel() {
+      const cardMarkup = (p, idx) => `
+        <article class="project-card">
+          <div class="project-img-box" onclick="openProjectModal(${idx})" role="button" tabindex="0" aria-label="View ${p.title}">
+            <img src="${p.cardImg}" alt="${p.title}" loading="lazy" />
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">${p.title}</h3>
+            <p class="project-keywords">${p.keywords}</p>
+            <button type="button" class="project-read-more" onclick="openProjectModal(${idx})">READ MORE</button>
+          </div>
+        </article>
+      `;
+
+      const gridEl = document.getElementById('projects-grid');
+      if (gridEl) {
+        gridEl.innerHTML = projects.map((p, idx) => cardMarkup(p, idx)).join('');
+      }
+
+      track.innerHTML = projects.map((p, idx) => `
+        <div class="project-slide">${cardMarkup(p, idx)}</div>
+      `).join('');
+
+      renderDots();
+      updatePosition();
+    }
+
+    let projectsView = 'grid';
+    function setProjectsView(mode) {
+      projectsView = mode;
+      const gridEl = document.getElementById('projects-grid');
+      const wrapEl = document.getElementById('carousel-wrapper');
+      const gridBtn = document.getElementById('view-grid-btn');
+      const carBtn = document.getElementById('view-carousel-btn');
+
+      if (mode === 'grid') {
+        gridEl.classList.remove('hidden');
+        wrapEl.classList.add('hidden');
+        gridBtn.classList.add('active');
+        carBtn.classList.remove('active');
+        stopAutoScroll();
+      } else {
+        gridEl.classList.add('hidden');
+        wrapEl.classList.remove('hidden');
+        gridBtn.classList.remove('active');
+        carBtn.classList.add('active');
+        renderDots();
+        updatePosition();
+        startAutoScroll();
+      }
+    }
+
+    function renderDots() {
+      const count = getStepCount() + 1;
+      dotsContainer.innerHTML = Array.from({ length: count }, (_, i) => `
+        <button
+          type="button"
+          class="carousel-dot ${i === currentIndex ? 'active' : ''}"
+          aria-label="Go to slide ${i + 1}"
+          onclick="manualGoTo(${i})"
+        ></button>
+      `).join('');
+    }
+
+    function updatePosition() {
+      const maxIndex = getStepCount();
+      if (currentIndex > maxIndex) currentIndex = 0;
+      if (currentIndex < 0) currentIndex = maxIndex;
+
+      const firstSlide = track.querySelector('.project-slide');
+      if (!firstSlide) return;
+
+      const slideWidth = firstSlide.getBoundingClientRect().width;
+      const gap = 28;
+      const offset = currentIndex * (slideWidth + gap);
+      track.style.transform = `translateX(-${offset}px)`;
+
+      document.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentIndex);
+      });
+    }
+
+    function stepNext() {
+      const maxIndex = getStepCount();
+      currentIndex = currentIndex >= maxIndex ? 0 : currentIndex + 1;
+      updatePosition();
+    }
+
+    function stepPrev() {
+      const maxIndex = getStepCount();
+      currentIndex = currentIndex <= 0 ? maxIndex : currentIndex - 1;
+      updatePosition();
+    }
+
+    function startAutoScroll() {
+      stopAutoScroll();
+      autoScrollInterval = setInterval(() => {
+        if (!isHovering && !isModalOpen) {
+          stepNext();
+        }
+      }, 3000);
+    }
+
+    function stopAutoScroll() {
+      if (autoScrollInterval) {
+        clearInterval(autoScrollInterval);
+        autoScrollInterval = null;
+      }
+    }
+
+    function pauseAndScheduleResume() {
+      stopAutoScroll();
+      if (resumeTimeout) clearTimeout(resumeTimeout);
+      resumeTimeout = setTimeout(() => {
+        if (!isHovering && !isModalOpen) {
+          startAutoScroll();
+        }
+      }, 5000);
+    }
+
+    function manualGoTo(idx) {
+      currentIndex = idx;
+      updatePosition();
+      pauseAndScheduleResume();
+    }
+
+    document.getElementById('carousel-next').addEventListener('click', () => {
+      stepNext();
+      pauseAndScheduleResume();
+    });
+
+    document.getElementById('carousel-prev').addEventListener('click', () => {
+      stepPrev();
+      pauseAndScheduleResume();
+    });
+
+    carouselShell.addEventListener('mouseenter', () => {
+      isHovering = true;
+      stopAutoScroll();
+    });
+
+    carouselShell.addEventListener('mouseleave', () => {
+      isHovering = false;
+      pauseAndScheduleResume();
+    });
+
+    window.addEventListener('resize', () => {
+      renderDots();
+      updatePosition();
+    });
+
+    // -----------------------------------------------------------------------
+    // 4. 100 DAYS OF EMBEDDED SYSTEMS FILTER AND SEARCH
+    // -----------------------------------------------------------------------
+    let activeFilter = 'all';
+    let searchQuery = '';
+
+    function renderResources() {
+      const list = document.getElementById('resources-list');
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = studyNotes.filter(item => {
+        const matchesTag = activeFilter === 'all' || item.tags.includes(activeFilter);
+        const matchesText = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.day.toLowerCase().includes(q) ||
+          item.labels.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q);
+        return matchesTag && matchesText;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = '<div class="resources-empty">No matching study notes found.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map((item, idx) => `
+        <div class="resource-row">
+          <div class="resource-day">${item.day}</div>
+          <div>
+            <div class="resource-title">${item.title}</div>
+            <div class="resource-tags">${item.labels}</div>
+          </div>
+          <div class="resource-actions">
+            <button type="button" class="resource-download" onclick="openNoteModal('${item.day}')">PREVIEW</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('filter-bar').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      activeFilter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderResources();
+    });
+
+    document.getElementById('resource-search').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderResources();
+    });
+
+    function openNoteModal(day) {
+      const note = studyNotes.find(n => n.day === day);
+      if (!note) return;
+      const content = document.getElementById('modal-content');
+      content.innerHTML = `
+        <span class="modal-eyebrow">100 Days of Embedded Systems</span>
+        <h3 id="modal-title" class="modal-title">${note.day} ${note.title}</h3>
+        <p class="modal-text">${note.summary}</p>
+        <p class="modal-text"><strong>Topics Covered</strong><br />${note.labels}</p>
+        <div class="modal-actions">
+          <a href="https://www.linkedin.com/in/arjun-veera-s1/" target="_blank" rel="noopener noreferrer" class="btn-accent">VIEW SERIES ON LINKEDIN</a>
+          <button type="button" class="btn-outline" onclick="closeModal()">CLOSE</button>
+        </div>
+      `;
+      showModal();
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. ABOUT AND PROJECT MODALS
+    // -----------------------------------------------------------------------
+    function openAboutModal() {
+      const content = document.getElementById('modal-content');
+      content.innerHTML = `
+        <span class="modal-eyebrow">Full Biography</span>
+        <h3 id="modal-title" class="modal-title">Arjuna Veera S E</h3>
+        <p class="modal-text">
+          Currently pursuing <strong>M.Tech in Digital Communication</strong> at <strong>RV College of Engineering</strong> in Bengaluru while serving on the <span class="bio-highlight">6G TX RF Software Team</span> at <strong>HNNOIX India Pvt Ltd</strong>, tracing OpenAirInterface 5G NR TX chains with LDPC, OFDM, SIMD precoding, GDB debugging on nr softmodem, 11.5 Mbps uplink validation at 0% BLER, and O RAN 7.2x RU evaluation.
+        </p>
+        <p class="modal-text">
+          Prior <strong>RF Engineer</strong> experience at <strong>ADE DRDO</strong>, designing a 12 element cavity backed slot antenna array for India's Stealth UCAV with <span class="bio-highlight">15.5 dB gain</span> and S11 below minus 35 dB, followed by <strong>Zepto Pvt Ltd</strong> where I built <strong>FastFwd</strong>, a Python, FastAPI, and Gmail API automation platform that cut manual workload by <span class="bio-highlight">80%</span> at over 100 emails per minute across 350+ brands and 16+ warehouses.
+        </p>
+        <p class="modal-text">
+          Completed <strong>B.Tech in ECE</strong> from <strong>PES University</strong> and <strong>Diploma in ECE</strong> from <strong>PVP Polytechnic</strong>. Recognized as a <span class="bio-highlight">Published IEEE Author</span> at IEEE CSITSS 2023 (DOI 10.1109/CSITSS60515.2023.10334078), <strong>First Place winner</strong> out of 16 teams at <strong>WTISD 2026 RVCE</strong>, and an <strong>Active Member of the NVIDIA 6G Developer Program</strong>.
+        </p>
+        <p class="modal-text">
+          Serves as <strong>Student Placement Coordinator</strong> at RVCE and builds in public through the <strong>100 Days of Embedded Systems</strong> series on LinkedIn.
+        </p>
+        <div class="modal-actions">
+          <a href="https://drive.google.com/file/d/1u_Z1_N8dyTcyUbFn-YlSvSYaRMqBC0BG/view" target="_blank" rel="noopener noreferrer" onclick="showToast('Opening Resume PDF')" class="btn-accent">DOWNLOAD RESUME</a>
+          <a href="https://ieeexplore.ieee.org/abstract/document/10334078" target="_blank" rel="noopener noreferrer" class="btn-outline">VIEW IEEE PUBLICATION</a>
+        </div>
+      `;
+      showModal();
+    }
+
+    function openProjectModal(index) {
+      const p = projects[index];
+      if (!p) return;
+
+      const galleryHtml = p.gallery && p.gallery.length ? `
+        <h4 class="modal-gallery-heading">Extracted Diagrams and Validation Figures</h4>
+        <div class="modal-gallery">
+          ${p.gallery.map(item => `
+            <div class="modal-gallery-item">
+              <img src="${item.src}" alt="${item.caption}" loading="lazy" />
+              <div class="modal-gallery-caption">${item.caption}</div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const content = document.getElementById('modal-content');
+      content.innerHTML = `
+        <span class="modal-eyebrow">Project Details</span>
+        <h3 id="modal-title" class="modal-title">${p.title}</h3>
+        <img src="${p.cardImg}" alt="${p.title}" class="modal-main-img" />
+        <p class="modal-text">${p.highlights}</p>
+        <p class="modal-text"><strong>Technical Keywords</strong><br />${p.keywords}</p>
+        ${galleryHtml}
+        <div class="modal-actions">
+          <a href="${p.driveUrl}" target="_blank" rel="noopener noreferrer" class="btn-accent">OPEN FULL DOCUMENT</a>
+          <button type="button" class="btn-outline" onclick="closeModal()">BACK TO PROJECTS</button>
+        </div>
+      `;
+      showModal();
+    }
+
+    function showModal() {
+      isModalOpen = true;
+      stopAutoScroll();
+      document.getElementById('modal-overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      isModalOpen = false;
+      document.getElementById('modal-overlay').classList.remove('open');
+      document.getElementById('modal-content').innerHTML = '';
+      document.body.style.overflow = '';
+      pauseAndScheduleResume();
+    }
+
+    document.getElementById('modal-overlay').addEventListener('click', function (e) {
+      if (e.target === this) closeModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeMobileMenu();
+      }
+    });
+
+    // -----------------------------------------------------------------------
+    // 6. MOBILE MENU, COPY EMAIL, AND TOAST
+    // -----------------------------------------------------------------------
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileToggle.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      mobileToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    function copyEmail() {
+      const input = document.createElement('input');
+      input.value = 'arjunaveerase@gmail.com';
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied arjunaveerase@gmail.com to clipboard');
+      } catch (err) {
+        showToast('Email is arjunaveerase@gmail.com');
+      }
+      document.body.removeChild(input);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. HEADER SCROLL STATE AND CONTACT FORM
+    // -----------------------------------------------------------------------
+    const siteHeader = document.querySelector('.site-header');
+    function updateHeaderOnScroll() {
+      if (siteHeader) {
+        siteHeader.classList.toggle('scrolled', window.scrollY > 24);
+      }
+    }
+    window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const first = document.getElementById('contact-first').value.trim();
+        const last = document.getElementById('contact-last').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+        const statusEl = document.getElementById('contact-status');
+
+        if (!first || !last || !email || !message) {
+          showToast('Please fill in your name, email, and message');
+          return;
+        }
+
+        const endpoint = contactForm.getAttribute('data-endpoint');
+        if (endpoint) {
+          try {
+            const resp = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({ name: first + ' ' + last, email: email, message: message })
+            });
+            if (resp.ok) {
+              statusEl.textContent = 'Thank you! Your message has been sent to Arjun SE.';
+              statusEl.classList.add('show');
+              contactForm.reset();
+              return;
+            }
+          } catch (err) {
+            // Fall through to mailto compose
+          }
+        }
+
+        const subject = encodeURIComponent('Portfolio Inquiry from ' + first + ' ' + last);
+        const body = encodeURIComponent('Name ' + first + ' ' + last + '\nEmail ' + email + '\n\n' + message);
+        window.location.href = 'mailto:arjunaveerase@gmail.com?subject=' + subject + '&body=' + body;
+        statusEl.textContent = 'Opening your email app addressed to arjunaveerase@gmail.com.';
+        statusEl.classList.add('show');
+        showToast('Ready to send to arjunaveerase@gmail.com');
+      });
+    }
+
+    window.onload = function () {
+      renderCarousel();
+      renderResources();
+      updateHeaderOnScroll();
+    };
+  </script>
+</body>
+</html>

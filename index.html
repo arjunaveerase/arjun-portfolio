@@ -2263,7 +2263,11 @@
         return;
       }
 
-      list.innerHTML = filtered.map((item, idx) => `
+      list.innerHTML = filtered.map((item, idx) => {
+        const downloadBtn = item.file
+          ? `<a href="${encodeURI(item.file)}" download class="resource-download">DOWNLOAD</a>`
+          : '';
+        return `
         <div class="resource-row">
           <div class="resource-day">${item.day}</div>
           <div>
@@ -2271,10 +2275,12 @@
             <div class="resource-tags">${item.labels}</div>
           </div>
           <div class="resource-actions">
+            ${downloadBtn}
             <button type="button" class="resource-download" onclick="openNoteModal('${item.day}')">PREVIEW</button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     document.getElementById('filter-bar').addEventListener('click', (e) => {
@@ -2300,7 +2306,9 @@
         <p class="modal-text">${note.summary}</p>
         <p class="modal-text"><strong>Topics Covered</strong><br />${note.labels}</p>
         <div class="modal-actions">
-          <a href="https://www.linkedin.com/in/arjun-veera-s1/" target="_blank" rel="noopener noreferrer" class="btn-accent">VIEW SERIES ON LINKEDIN</a>
+          ${note.file ? `<a href="${encodeURI(note.file)}" download class="btn-accent">DOWNLOAD DECK</a>` : ''}
+          ${note.file && note.ext === 'pptx' && window.location.protocol.startsWith('http') ? `<a href="https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(window.location.origin + '/' + note.file)}" target="_blank" rel="noopener noreferrer" class="btn-outline">VIEW SLIDES ONLINE</a>` : ''}
+          <a href="https://www.linkedin.com/in/arjun-veera-s1/" target="_blank" rel="noopener noreferrer" class="btn-outline">LINKEDIN SERIES</a>
           <button type="button" class="btn-outline" onclick="closeModal()">CLOSE</button>
         </div>
       `;
@@ -2486,9 +2494,25 @@
       });
     }
 
+    async function loadSyncedPosts() {
+      try {
+        const resp = await fetch('posts/manifest.json', { cache: 'no-store' });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        if (Array.isArray(data) && data.length > 0) {
+          studyNotes.length = 0;
+          data.forEach(item => studyNotes.push(item));
+          renderResources();
+        }
+      } catch (err) {
+        // Keep built in fallback notes when offline or before first sync
+      }
+    }
+
     window.onload = function () {
       renderCarousel();
       renderResources();
+      loadSyncedPosts();
       updateHeaderOnScroll();
     };
   </script>
